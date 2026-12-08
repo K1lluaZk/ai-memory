@@ -9,7 +9,7 @@ Resumen obligatorio:
 - No romper lo que ya funciona: cambios mínimos, entender antes de tocar, avisar de efectos colaterales.
 - Buenas prácticas siempre; respetar el stack y la estructura existentes.
 - Tests para todo lo nuevo o corregido; correr los tests antes de terminar.
-- Git Flow (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`) + Conventional Commits.
+- Git Flow (`main`, `dev`, `feature/*`, `release/*`, `hotfix/*`) + Conventional Commits.
 - CI/CD con lint + tests + build.
 - Idioma: proyectos de trabajo/educativos en español; personales en inglés. Chat conmigo en español.
 
