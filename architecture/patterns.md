@@ -21,54 +21,90 @@ Controladores delgados; la lógica va en services.
 
 ## .NET — Arquitectura Limpia por capas
 
-**Proyecto de referencia: [RealEase](https://github.com/K1lluaZk/RealEase)** (ASP.NET Core + EF Core). Cuando trabajes en un proyecto .NET nuevo o con arquitectura limpia, **replica esta estructura y estos patrones**; si tienes acceso al repo, míralo antes de proponer otra cosa.
+**Proyecto de referencia: RealEase en su versión original**, el código escrito por mí entre febrero y abril de 2025:
+commit [`98ba728`](https://github.com/K1lluaZk/RealEase/tree/98ba7283591aa7070a304b63f58886135804cdab) (20 abr 2025), carpeta `Src/RealEase/`.
+
+> ⚠️ **No uses como referencia el estado actual de `main` en RealEase.** Los cambios desde noviembre de 2026 (reestructuración, Supabase, marketplace, .NET 10) se hicieron con IA y no reflejan mi estilo.
+> Para ver el código original: `git checkout 98ba728` o https://github.com/K1lluaZk/RealEase/tree/98ba728
+
+Stack de esa versión: ASP.NET Core Web API + ASP.NET Core MVC, EF Core con SQL Server, Swagger, jQuery.
 
 ```
-Proyecto.sln
-├── Proyecto.Domain/            # Núcleo, sin dependencias de otras capas
-│   ├── Core/BaseEntity.cs      # Entidad base
-│   ├── Entities/               # Property, User, Contract, Payment, Visit…
-│   ├── Models/                 # Enums y modelos de dominio (ej. UserRoles)
-│   └── Repository/IRepository.cs
-├── Proyecto.Application/       # Lógica de negocio
-│   ├── Dtos/<Entidad>/         # Un DTO por entidad (PropertyDto, ContractDto…)
-│   └── Services/               # <Entidad>Service: orquesta repositorio + UnitOfWork, mapea entidad ↔ DTO
-├── Proyecto.Infrastructure/    # Acceso a datos (en RealEase la carpeta se llama "Infraestructure")
-│   ├── Core/BaseRepository.cs  # Repositorio genérico BaseRepository<T, TId>: GetAll, GetById, Find, Add, Update, Remove
-│   ├── Core/UnitOfWork.cs      # SaveChanges + Begin/Commit/Rollback de transacciones
-│   ├── Interfaces/             # I<Entidad>Repository : IBaseRepository<T>
-│   ├── Repositories/           # <Entidad>Repository : BaseRepository<T, TId> (+ consultas específicas, filtros)
-│   ├── Exceptions/             # <Entidad>Exception por entidad
-│   └── Models/
-├── Proyecto.Persistence/       # EF Core
-│   ├── Context/<Proyecto>DbContext.cs
-│   └── Migrations/             # Siempre migraciones (dotnet ef)
-├── Proyecto.API/               # API REST
-│   ├── Controllers/            # <Entidades>Controller, delgados: llaman al Service y devuelven DTOs
-│   ├── Authentication/         # Handlers de auth (ej. Bearer validado contra Supabase)
-│   ├── Program.cs              # DI y configuración
-│   └── Proyecto.API.http       # Peticiones de prueba
-├── Proyecto.Web/               # Front MVC (Razor) que consume la API
-│   ├── Controllers/ Views/ ViewsModels/
-│   ├── Services/<Proyecto>ApiClient.cs   # Cliente HTTP hacia la API (el Web no toca la BD)
-│   └── Security/               # Reenvío del token de usuario a la API
-├── sql/                        # Scripts SQL de apoyo (migraciones aditivas)
-└── Dockerfile
+Src/RealEase/
+├── RealEase.sln
+├── RealEase.Domain/                 # Núcleo
+│   ├── Core/BaseEntity.cs           # abstract class BaseEntity { int Id }
+│   ├── Entities/                    # Contract, Payment, Propertie, User, Visit
+│   └── Repository/IRepository.cs    # IRepository<T>: GetAllAsync, GetByIdAsync(int), FindAsync(predicate), AddAsync, Update, Remove
+├── RealEase.Infraestructure/        # Proyecto RealEase.Infrastructure.csproj, namespace RealEase.Infrastructure
+│   ├── Core/BaseRepository.cs       # BaseRepository<T> : IRepository<T> (usa _context y _dbSet)
+│   ├── Core/UnitOfWork.cs           # CompleteAsync (SaveChanges) + Begin/Commit/RollbackTransactionAsync
+│   ├── Interfaces/                  # I<Entidad>Repository: GetAllAsync, GetByIdAsync, CreateAsync, UpdateAsync, DeleteAsync
+│   ├── Repositories/                # <Entidad>Repository : BaseRepository<Entidad>, I<Entidad>Repository
+│   │                                #   + GetFiltered<Entidades>Async(...) con IQueryable y filtros opcionales
+│   ├── Exceptions/                  # <Entidad>Exception (ej. "Contrato no encontrado.")
+│   └── Models/                      # <Entidad>Model
+├── RealEase.Persistence/
+│   ├── Context/RealEaseDbContext.cs
+│   └── Migrations/                  # EF Core
+├── RealEase.Application/
+│   ├── Dtos/<Entidad>/<Entidad>Dto.cs
+│   └── Services/<Entidad>Service.cs # UnitOfWork + repositorio; mapeo manual entidad ↔ DTO
+├── RealEase.API/
+│   ├── Controllers/<Entidad>Controller.cs
+│   ├── Program.cs                   # DbContext (SQL Server), Swagger, CORS para el Web, AddScoped de UnitOfWork, repos y services
+│   └── RealEase.API.http
+└── RealEase.Web/                    # MVC: Controllers, Views/<Entidades>/{Index,Create,Edit,Details,Delete}, ViewsModels
+                                     # Las vistas consumen la API con jQuery ($.ajax)
 ```
 
-Patrones a seguir:
-- **Flujo:** Controller (API) → Service (Application) → Repository + UnitOfWork (Infrastructure) → DbContext (Persistence).
-- **Escrituras dentro de transacción:** `BeginTransactionAsync` → operación → `CompleteAsync` → `CommitTransactionAsync`; `RollbackTransactionAsync` si falla.
-- **DTOs** en las fronteras: la API nunca expone entidades; el mapeo entidad ↔ DTO vive en el Service (`ToDto`).
-- **Async** en todo el acceso a datos (`…Async`).
-- **El Web consume la API** mediante un ApiClient; solo la API habla con la base de datos.
-- **Config y secretos por variables de entorno** (`ConnectionStrings__DefaultConnection`, `Api__BaseUrl`); nunca credenciales en `appsettings.json`.
-- **Roles y autorización** comprobados en la API antes de cada operación.
+### Cómo está escrito (replicar este estilo)
 
-Mejoras a aplicar en proyectos **nuevos** (sin tocar RealEase si no lo pido):
-- Que los Services dependan de **interfaces** (`IPropertyRepository`, `IUnitOfWork`) y no de clases concretas, para poder testearlos con mocks.
-- No tragar la excepción en el `catch` (devolver `false`/`0` sin más): registrar el error o lanzar la excepción de dominio correspondiente.
-- Proyecto de tests (xUnit) por capa: `Proyecto.Application.Tests`, etc.
+**Flujo:** Vista (jQuery) → API Controller → Service → Repository + UnitOfWork → DbContext.
+
+**Repositorio por entidad.** Hereda de `BaseRepository<T>` e implementa su interfaz. El "no encontrado" se resuelve con una excepción propia:
+```csharp
+public async Task<Contract> GetByIdAsync(int id)
+{
+    return await _dbSet.FirstOrDefaultAsync(c => c.Id == id)
+        ?? throw new ContractException("Contrato no encontrado.");
+}
+```
+Los filtros usan `AsQueryable()` y aplican cada `Where` solo si el parámetro opcional tiene valor.
+
+**Service.** Recibe `UnitOfWork` y el repositorio por constructor. Las lecturas mapean a DTO y las escrituras van en transacción:
+```csharp
+try
+{
+    await _unitOfWork.BeginTransactionAsync();
+    // crear / actualizar / borrar con el repositorio
+    await _unitOfWork.CompleteAsync();
+    await _unitOfWork.CommitTransactionAsync();
+    return contract.Id;      // o true
+}
+catch
+{
+    await _unitOfWork.RollbackTransactionAsync();
+    return 0;                // o false
+}
+```
+
+**API Controller.** Usa `[ApiController]` y `[Route("[controller]")]`, y las rutas de las acciones son explícitas y descriptivas:
+`GetContracts`, `GetContract/{id}`, `AddContract`, `UpdateContract/{id}`, `DeleteContract/{id}`, `filter` (con `[FromQuery]`).
+- Valida antes de llamar al service: `id <= 0` devuelve `BadRequest`, `!ModelState.IsValid` devuelve `BadRequest(ModelState)` y si el id de la ruta no coincide con el del body también devuelve `BadRequest`.
+- Comprueba que el recurso exista: si no, devuelve `NotFound("Contrato no encontrado.")`.
+- Si el service falla, devuelve `StatusCode(500, "No se pudo …")`. Si todo va bien, devuelve `Ok(new { Id, message = "… exitosamente." })`.
+- Los mensajes al usuario van en **español**.
+
+**Program.cs.** Registra con `AddScoped` el `UnitOfWork`, cada repositorio y cada service. Configura una política CORS para el origen del Web y Swagger en Development.
+
+### Mejoras a aplicar en proyectos nuevos (sin cambiar el estilo)
+- Registrar y depender de **interfaces** (`IContractRepository`, `IUnitOfWork`), no de clases concretas. El código original ya tiene las interfaces, solo falta usarlas en la DI. Esto permite testear los Services con mocks.
+- En el `catch`, **registrar el error** (`ILogger`) en lugar de devolver solo `0`/`false`.
+- Poner la URL de la API y los orígenes de CORS en configuración (`appsettings` o variables de entorno), no escritos a mano en las vistas.
+- Connection string en variables de entorno o user-secrets, nunca credenciales en `appsettings.json`.
+- Proyecto de tests xUnit para Application e Infrastructure.
+- Nombres en inglés correcto en proyectos personales (`Property`, no `Propertie`).
 
 ## React + Vite + TS (ej. Huru)
 ```

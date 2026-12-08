@@ -23,7 +23,7 @@ Esta es la regla más importante. Si hay conflicto con hacer algo rápido, gana 
 ## Nunca sin mi confirmación explícita
 - Operaciones destructivas en BD (`DROP`, `TRUNCATE`, `DELETE` masivo, `migrate reset`).
 - `git push --force`, reescribir historia de ramas compartidas, borrar ramas remotas.
-- Push o merge directo a `main` / `develop`.
+- Push o merge directo a `main` / `dev`.
 - Desplegar a producción.
 - Borrar archivos o carpetas fuera de lo que pedí.
 

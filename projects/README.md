@@ -8,7 +8,7 @@
 | **Huru** | Web — e-commerce full stack con panel admin | En desarrollo | React, TypeScript, Tailwind, Node.js, Express, PostgreSQL, Prisma, Neon |
 | **TicTacToe** | Web — juego 3x3 | Live | HTML5, CSS, JavaScript, Firebase |
 | **FateChat** | Web — mensajería segura | Live | HTML5, CSS, JavaScript, TypeScript, InsForge, Tailwind |
-| **RealEase** ⭐ | Web — gestión inmobiliaria (propiedades, visitas, contratos, pagos) · **referencia de Arquitectura Limpia .NET** | — | C#, ASP.NET Core (API + MVC), EF Core, PostgreSQL/Supabase (antes SQL Server), Supabase Auth, Docker |
+| **RealEase** ⭐ | Web — gestión inmobiliaria (propiedades, visitas, contratos, pagos) · **referencia de Arquitectura Limpia .NET: solo la versión original, commit `98ba728` (abr 2025)**; lo posterior a nov 2026 se hizo con IA | — | Original: C#, ASP.NET Core Web API + MVC, EF Core, SQL Server, jQuery |
 | **Tasky** ⭐ | Móvil — organizador personal (tareas, categorías, eventos) · **referencia de apps móviles** | — | Flutter, Dart, Riverpod, go_router, Drift/SQLite, GitHub Actions |
 | **HumanizadorIA** | Web — humanizar textos con IA | En desarrollo | HTML5, .NET, C#, Tailwind, Docker, Arquitectura Limpia |
 | **marioworld.do** | Web — portafolio | Live | — |

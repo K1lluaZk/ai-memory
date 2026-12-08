@@ -28,7 +28,7 @@
 - **No romper lo que ya funciona:** cambios mínimos, entender antes de tocar, avisar de impactos.
 - Buenas prácticas; respetar el stack y la estructura de este repo.
 - Tests para todo lo nuevo o corregido; correr la suite antes de terminar.
-- Git Flow (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`) + Conventional Commits.
+- Git Flow (`main`, `dev`, `feature/*`, `release/*`, `hotfix/*`) + Conventional Commits.
 - CI en verde antes de fusionar.
 - Sin secretos en el código (`.env` fuera del repo, `.env.example` sí).
 

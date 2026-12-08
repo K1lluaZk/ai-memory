@@ -16,11 +16,11 @@ Más en [`profile/about-me.md`](profile/about-me.md).
 1. **No rompas lo que ya funciona.** Antes de cambiar algo, entiende cómo se usa. Cambios mínimos y localizados. Si un cambio puede afectar otra parte, dilo antes de hacerlo. → [`conventions/safety-rules.md`](conventions/safety-rules.md)
 2. **Buenas prácticas siempre:** código limpio, nombres claros, responsabilidades separadas, sin duplicar lógica, sin secretos en el código.
 3. **Pruebas:** toda funcionalidad nueva o bug corregido lleva su test. Corre los tests existentes antes de dar algo por terminado. → [`conventions/testing.md`](conventions/testing.md)
-4. **Git Flow + commits ordenados** (Conventional Commits, un cambio lógico por commit). Nunca trabajes directo en `main`. → [`conventions/git-flow.md`](conventions/git-flow.md)
+4. **Git Flow + commits ordenados** (`main`, `dev`, `feature/*`, `release/*`, `hotfix/*`; la rama de integración es **`dev`**, no `develop`). Conventional Commits, un cambio lógico por commit. Nunca trabajes directo en `main` ni en `dev`. → [`conventions/git-flow.md`](conventions/git-flow.md)
 5. **CI/CD:** todo proyecto debe tener pipeline que corra lint + tests + build. → [`conventions/ci-cd.md`](conventions/ci-cd.md)
 6. **Respeta el stack y la estructura que ya tiene el proyecto.** No metas librerías nuevas sin justificarlo.
 7. **Proyectos de referencia para arquitectura** (en proyectos nuevos, replica su estructura):
-   - .NET / Arquitectura Limpia por capas → **RealEase** (`github.com/K1lluaZk/RealEase`)
+   - .NET / Arquitectura Limpia por capas → **RealEase, versión original, commit `98ba728`** (`github.com/K1lluaZk/RealEase/tree/98ba728`). No uses el `main` actual: tiene cambios hechos con IA.
    - Móvil Flutter → **Tasky** (`github.com/K1lluaZk/Tasky`)
    Detalle en [`architecture/patterns.md`](architecture/patterns.md).
 

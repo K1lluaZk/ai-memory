@@ -2,7 +2,7 @@
 
 Todo proyecto tiene pipeline. Plataforma: **GitHub Actions** (personal) o **Azure DevOps Pipelines** (trabajo).
 
-## CI — en cada push y Pull Request a `develop` y `main`
+## CI — en cada push y Pull Request a `dev` y `main`
 1. Instalar dependencias con lockfile (`npm ci`, `dotnet restore`, `pip install -r`, `flutter pub get`).
 2. **Lint / análisis** (`eslint`, `dotnet format --verify-no-changes`, `ruff`/`flake8`, `flutter analyze`).
 3. **Tests** con cobertura.
@@ -14,7 +14,7 @@ Un PR no se fusiona con CI en rojo.
 ## CD
 | Rama | Destino |
 |---|---|
-| `develop` | Staging / preview (ej. preview de Vercel) |
+| `dev` | Staging / preview (ej. preview de Vercel) |
 | `main` (tag `vX.Y.Z`) | Producción |
 
 - Producción solo desde `main`, nunca desde una feature.
