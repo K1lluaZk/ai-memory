@@ -19,6 +19,10 @@ Más en [`profile/about-me.md`](profile/about-me.md).
 4. **Git Flow + commits ordenados** (Conventional Commits, un cambio lógico por commit). Nunca trabajes directo en `main`. → [`conventions/git-flow.md`](conventions/git-flow.md)
 5. **CI/CD:** todo proyecto debe tener pipeline que corra lint + tests + build. → [`conventions/ci-cd.md`](conventions/ci-cd.md)
 6. **Respeta el stack y la estructura que ya tiene el proyecto.** No metas librerías nuevas sin justificarlo.
+7. **Proyectos de referencia para arquitectura** (en proyectos nuevos, replica su estructura):
+   - .NET / Arquitectura Limpia por capas → **RealEase** (`github.com/K1lluaZk/RealEase`)
+   - Móvil Flutter → **Tasky** (`github.com/K1lluaZk/Tasky`)
+   Detalle en [`architecture/patterns.md`](architecture/patterns.md).
 
 ## Idioma
 
@@ -35,7 +39,7 @@ Detalle en [`conventions/language.md`](conventions/language.md).
 - **Frontend:** HTML5, CSS3, JavaScript, TypeScript, React, Tailwind CSS, Bootstrap, EJS, Vite
 - **Backend:** Node.js + Express, C# / .NET, Python / Django, APIs REST, Socket.io, JWT
 - **Bases de datos:** PostgreSQL (Prisma, Neon), SQL Server, MySQL, MongoDB, SQLite (Turso), Firebase/Firestore, Supabase
-- **Móvil:** Flutter + Dart, Provider, Hive, Material 3
+- **Móvil:** Flutter + Dart, Riverpod, go_router, Drift (también Provider + Hive), Material 3
 - **Cloud / DevOps:** Azure, Azure DevOps, AWS, Vercel, Docker, GitHub
 - **Automatización / IA:** Power Automate, Power Apps, n8n, IA generativa y agentes
 - **QA:** Selenium, Postman, pruebas automatizadas
