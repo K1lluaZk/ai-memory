@@ -30,7 +30,7 @@ commit [`98ba728`](https://github.com/K1lluaZk/RealEase/tree/98ba7283591aa7070a3
 Stack de esa versión: ASP.NET Core Web API + ASP.NET Core MVC, EF Core con SQL Server, Swagger, jQuery.
 
 ```
-Src/RealEase/
+src/RealEase/
 ├── RealEase.sln
 ├── RealEase.Domain/                 # Núcleo
 │   ├── Core/BaseEntity.cs           # abstract class BaseEntity { int Id }
